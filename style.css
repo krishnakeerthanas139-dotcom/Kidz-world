@@ -1,0 +1,456 @@
+/* Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@300;400;500;700&display=swap');
+
+:root {
+    --primary-color: #6C5CE7;
+    /* Premium Purple */
+    --secondary-color: #00B894;
+    /* Soft Teal */
+    --accent-color: #FD79A8;
+    /* Fun Pink */
+    --dark-text: #2D3436;
+    --light-text: #F5F6FA;
+    --bg-color: #F8EFBA;
+    /* Light creamy yellow for warmth */
+    --card-bg: #FFFFFF;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 15px 30px rgba(108, 92, 231, 0.2);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #fdfdfd;
+    color: var(--dark-text);
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--secondary-color);
+    border-radius: 6px;
+    border: 3px solid #f1f1f1;
+    /* Padding around thumb */
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Fredoka', sans-serif;
+    /* Playful rounded font */
+    color: var(--dark-text);
+}
+
+/* Utility Classes matching HTML */
+.flex {
+    display: flex;
+    flex-wrap: wrap;
+    /* Essential for responsiveness */
+}
+
+.space-between {
+    justify-content: space-between;
+    align-items: center;
+}
+
+.space-evenly {
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+/* Navigation */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 1rem 5%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+nav img {
+    height: 40px;
+    cursor: pointer;
+}
+
+#cart {
+    background: linear-gradient(135deg, var(--primary-color), #a29bfe);
+    padding: 8px 20px;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+    transition: transform 0.2s;
+}
+
+#cart:hover {
+    transform: translateY(-2px);
+}
+
+#cart img {
+    height: 20px;
+    margin-right: 10px;
+    filter: brightness(0) invert(1);
+    /* Make icon white */
+}
+
+#cart p {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Header / Hero Section */
+header {
+    height: 80vh;
+    background-image: url('./assets/kw-background.png');
+    background-size: cover;
+    background-position: center bottom;
+    background-attachment: fixed;
+    /* Parallax effect */
+    display: flex;
+    align-items: center;
+    position: relative;
+    margin-bottom: 3rem;
+    border-bottom-left-radius: 50px;
+    border-bottom-right-radius: 50px;
+    overflow: hidden;
+}
+
+/* Overlay for better text readability if needed, but the image might be fine */
+header::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.4), transparent);
+    pointer-events: none;
+}
+
+.header-text {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 10%;
+    z-index: 1;
+}
+
+.header-text h1 {
+    font-size: 5rem;
+    line-height: 1.1;
+    color: white;
+    text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.3);
+    opacity: 0;
+    animation: slideIn 0.8s forwards;
+}
+
+.header-text h1:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.header-text h1:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.header-text h5 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--secondary-color);
+    background: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    margin-top: 20px;
+    animation: fadeIn 1s forwards 0.8s;
+    opacity: 0;
+}
+
+/* Section Styling */
+.section-container {
+    flex-direction: column;
+    width: 100%;
+}
+
+.section {
+    padding: 4rem 5%;
+    margin-bottom: 0;
+    width: 100%;
+}
+
+.section:nth-child(even) {
+    background-color: rgba(108, 92, 231, 0.05);
+    /* Alternating background for depth */
+    border-radius: 50px;
+}
+
+.section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    position: relative;
+    display: inline-block;
+}
+
+.section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 60%;
+    height: 4px;
+    background: var(--accent-color);
+    border-radius: 2px;
+}
+
+.container {
+    gap: 2rem;
+    justify-content: center;
+    /* Center items if they wrap */
+}
+
+/* Cards */
+.container>div {
+    background: var(--card-bg);
+    flex: 1 1 250px;
+    /* Grow, shrink, base width */
+    max-width: 300px;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid rgba(0, 0, 0, 0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.container>div:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.container>div:hover .books,
+.container>div:hover .games,
+.container>div:hover .crafts {
+    transform: scale(1.05);
+}
+
+/* Images within cards */
+.books,
+.games,
+.crafts {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.1));
+}
+
+/* Card Text */
+h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+    color: var(--primary-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+h4 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: #636e72;
+    margin-bottom: 1rem;
+}
+
+/* Buy Section in Card */
+.buy {
+    margin-top: auto;
+    align-items: center;
+}
+
+.buy p {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--dark-text);
+}
+
+.button {
+    background: var(--secondary-color);
+    padding: 8px 16px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.button:hover {
+    background: #00d2a5;
+    box-shadow: 0 5px 15px rgba(0, 184, 148, 0.4);
+}
+
+.button h6 {
+    color: white;
+    font-size: 0.9rem;
+    margin-right: 5px;
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.button img {
+    width: 16px;
+    height: 16px;
+}
+
+/* Footer Section */
+footer {
+    background: #2D3436;
+    color: white;
+    padding: 4rem 10%;
+    border-top-left-radius: 50px;
+    border-top-right-radius: 50px;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+    /* Allow wrapping on small screens */
+    gap: 2rem;
+}
+
+footer h2 {
+    color: white;
+    margin-bottom: 1rem;
+}
+
+footer img {
+    height: 50px;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+footer img:hover {
+    opacity: 1;
+}
+
+#details {
+    flex-direction: column;
+    align-items: flex-end;
+    /* Align to right */
+    gap: 0.5rem;
+}
+
+#details h3 {
+    color: var(--secondary-color);
+    font-size: 1.5rem;
+}
+
+#details p {
+    color: #b2bec3;
+    font-size: 0.9rem;
+}
+
+/* Animations */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Desgin */
+@media (max-width: 900px) {
+    .header-text h1 {
+        font-size: 4rem;
+    }
+
+    .container {
+        padding: 0 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    header {
+        height: 60vh;
+        border-bottom-left-radius: 30px;
+        border-bottom-right-radius: 30px;
+        background-attachment: scroll;
+        /* Disable parallax on mobile for performance */
+    }
+
+    .header-text {
+        margin-left: 5%;
+    }
+
+    .header-text h1 {
+        font-size: 3rem;
+    }
+
+    /* Stack footer items */
+    footer {
+        flex-direction: column;
+        text-align: center;
+        border-top-left-radius: 30px;
+        border-top-right-radius: 30px;
+    }
+
+    #details {
+        align-items: center;
+    }
+
+    .space-between {
+        justify-content: center;
+        /* Center items on mobile */
+    }
+
+    nav .space-between {
+        justify-content: space-between;
+        /* Keep nav spaced correctly */
+    }
+}
